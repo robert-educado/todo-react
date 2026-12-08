@@ -3,3 +3,12 @@
 ### Hämta alla uppgifter
 GET {{baseUrl}}/api/tasks
 Accept: application/json
+
+### Hämta alla uppgifter
+POST {{baseUrl}}/api/tasks
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Vattna blommorna"
+}
