@@ -1,17 +1,15 @@
+// @ts-nocheck
 
-// <TaskList tasks={tasks} heading="Mina uppgifter" />
+import TaskListItem from "./TaskListItem";
+
 function TaskList(props) {
+
+  console.log("Rendering <TaskList>");
+
   return (
-    <>
-      <h2>{props.heading}</h2>
-      <ul>
-        {props.tasks.map(task => (
-          <li key={task.id}>
-            {task.name}
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul>
+      {props.tasks.map(task => <TaskListItem key={task.id} task={task} />)}
+    </ul>
   )
 }
 

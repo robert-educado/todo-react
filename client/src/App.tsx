@@ -1,58 +1,41 @@
+// @ts-nocheck
+
 import { useState } from 'react';
-import './App.css'
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import './App.css';
+import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
 
+function App() {
 
+  // Hur kan jag få App att omrenderas?
+  // Vi använder en state-variabel
 
-// Detta är en komponent i React. Komponenter är helt
-// vanliga funktioner som retunrerar JSX (JavaScript XML).
-function App() { // -> detta ger oss JSX-elementet <App />
+  console.log("Rendering <App>");
 
-  console.log("App rendering");
+  // En vanlig variabel som React inte håller koll på - alltså om vi
+  // ändrar på denna så uppdateras inte komponenten
+  // const tasks = [];
 
-  // TODO: Hämta uppgifter (tasks) från backend och använd
-  // dessa för att generera en lista dynamiskt.
+  // Detta är samma variabel - fast nu en state-variable som React
+  // håller koll på - om vi uppdaterar den mha dess setter-metod
+  // komme react att omrendera komponenten - alltså DOM:en uppdateras
+  const [taskList, setTaskList] = useState([]);
 
-  // Hur hämtar jag data från servern?
-  // Hur genrerar jag en lista dynamiskt?
-  // useState, useEffect
-  // CORS vs proxy i Vite
-
-  // GET http://localhost:8000/api/tasks
-
-  // CORS
-  // http://localhost:3000 (origin)
-
-  // http  ://   localhost   :3000
-  // http://     localhost   :8000 = inte från samma origin!
-
-  // Hämta uppgifter från backend och skriver ut dessa i konsolen i webbläsarent
-
-  // Array destructuring
-  const [tasks, setTasks] = useState([]);
-  const [loadCount, setLoadCount] = useState(0);
-
-  async function loadTasks() {
-    
-    setLoadCount(loadCount + 1);
-    
-    const response = await fetch("/api/tasks");
-    const data = await response.json();
-
-    console.log(data);
-
-    setTasks(data);
+  function addTask(task) { 
+      
+    // task kommer från TaskForm - vad gör vi nu?
+    const newTask = { id: taskList.length + 1, name: task.name };
+    setTaskList([...taskList, newTask]);
   }
 
+  // Returnera JSX (JavaScript XML)
   return (
     <>
       <h1>TODO</h1>
-      <button onClick={loadTasks}>Ladda uppgifter</button>
-      Antal gånger laddat: {loadCount}
-      <TaskList tasks={tasks} heading="Mina uppgifter! =D" />
+      <TaskForm addTask={addTask}/>
+      <TaskList tasks={taskList} />
     </>
   )
 }
 
-export default App
+export default App;

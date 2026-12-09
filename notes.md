@@ -23,3 +23,6 @@ npm start               kör applikation i icke-utveckling, från /dist-kataloge
 #
 
 npm create vite@latest client
+
+
+
