@@ -27,16 +27,53 @@ function App() {
   // komme react att omrendera komponenten - alltså DOM:en uppdateras
   const [taskList, setTaskList] = useState([]);
 
+  const [updateTaskCount, setUpdateTaskCount] = useState(0);
+
+  const [test, setTest] = useState(0);
+
+
   function addTask(task) { 
-      
+    
+    // Skicka uppgiften till backend - om backend
+    // svarar med 201, lägg till nya uppgiften till
+    // listan för att "synka" tillståndet i webbläsaren med
+    // tillståndet på backend
+
     // task kommer från TaskForm - vad gör vi nu?
-    const newTask = { id: taskList.length + 1, name: task.name };
-    setTaskList([...taskList, newTask]);
+    const newTask = { name: task.name };
+
+    fetch("/api/tasks", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(newTask)
+    }).then(resp => {
+
+      if (resp.status != 201) {
+        throw new Error();
+      }
+
+      return resp.json(); // returnera Promise
+
+    }).then(createdTask => {
+      setTaskList([...taskList, createdTask]);
+    }).catch(error => {
+
+    })
   }
+
+  // useEffect
+  // Alt 1: mount + update
+  // Alt 2: mount
+  // Alt 3: mount + update av specifikt state
+  // Alt 4: ovan + vid unmount
 
   // Variant 1: anropa vid mount
   // useEffect kommer anropa en callback-funktion (vår "effekt")
   useEffect(() => {
+
+    console.log("Hämtar data från backend...");
 
     // Hämta uppgifter från backen (asynkron operation)
     fetch("/api/tasks")
@@ -49,12 +86,20 @@ function App() {
         setTaskList(tasks);
       });
     
-  }, []);
+  }, [updateTaskCount]);
+
+
 
   // Returnera JSX (JavaScript XML)
   return (
     <>
       <h1>TODO</h1>
+      <button onClick={function () {
+        setUpdateTaskCount(updateTaskCount + 1);
+      }}>Uppdatera</button>
+      <button onClick={function () {
+        setTest(test + 1);
+      }}>Test</button>
       <TaskForm addTask={addTask}/>
       <TaskList tasks={taskList} />
     </>
