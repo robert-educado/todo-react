@@ -37,6 +37,23 @@ app.get("/api/tasks", (req, res) => {
   res.json(tasks);
 });
 
+
+// GET http://localhost:3000/api/tasks/:id
+app.get("/api/tasks/:id", (req, res) => {
+
+  const id = Number(req.params.id);
+
+  const task = tasks.find(x => x.id === id);
+
+  if (!task) {
+    res.sendStatus(404);
+    return;
+  }
+
+  // Serialisera arrayn "tasks" till JSON (alltså en textsträng som är formaterad som JSON)
+  res.json(task);
+});
+
 // GET http://localhost:3000/api/tasks
 app.post("/api/tasks", (req, res) => {
 
